@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>vamshika's AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-left" id="header-avatar-container">
+                <div class="avatar-a" id="ui-avatar">A</div>
+            </div>
+            <div class="header-center">
+                <div class="segment-control">
+                    <button id="standard-btn" class="segment-btn active" title="Standard Mode">
+                        <i class="ph ph-sparkle"></i>
+                    </button>
+                    <button id="incognito-btn" class="segment-btn" title="Incognito Mode">
+                        <i class="ph ph-detective"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="header-right">
+                <!-- Removed profile pic -->
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="home-view" class="home-view">
+                <h1 class="logo-text" style="font-size: 32px;">vamshika's AI</h1>
+            </div>
+            <div id="incognito-home-view" class="incognito-home-view hidden">
+                <h1 class="incognito-title">Incognito Mode</h1>
+                <p class="incognito-desc">Vamshika's AI does not save your activity in incognito mode, and threads will not appear in your library after you close them.</p>
+            </div>
+            <div id="chat-view" class="chat-view hidden">
+                <!-- Chat bubbles will go here -->
+            </div>
+        </main>
+
+        <!-- Bottom Area -->
+        <footer class="bottom-area">
+            <div class="suggestions" id="suggestions-row">
+                <button class="suggestion-chip">
+                    <i class="ph ph-map-trifold"></i> <span class="chip-text">Make a plan</span>
+                </button>
+                <button class="suggestion-chip">
+                    <i class="ph ph-heart"></i> <span class="chip-text">Health</span>
+                </button>
+                <button class="suggestion-chip">
+                    <i class="ph ph-wrench"></i> <span class="chip-text">Troubleshoot</span>
+                </button>
+                <button class="suggestion-chip" id="accountbrief-chip">
+                    <i class="ph ph-buildings"></i> <span class="chip-text">AccountBrief</span>
+                </button>
+            </div>
+
+            <div class="input-container">
+                <!-- Image Preview Area -->
+                <div id="media-preview-container" class="media-preview-container hidden">
+                    <img id="media-preview-img" src="" alt="Selected Media">
+                    <button id="media-clear-btn" class="media-clear-btn"><i class="ph ph-x"></i></button>
+                    <input type="file" id="media-upload" accept="image/*" class="hidden">
+                </div>
+                <input type="text" class="search-input" placeholder="Ask anything..." />
+                
+                <div class="input-actions">
+                    <div class="input-actions-left">
+                        <button id="media-upload-btn" title="Upload Image" class="action-btn circle-btn">
+                            <i class="ph ph-image"></i>
+                        </button>
+                        <button id="pdf-upload-btn" title="Upload PDF for AI Read" class="action-btn circle-btn">
+                            <i class="ph ph-file-pdf"></i>
+                        </button>
+                        <button id="web-crawl-btn" title="Read Website URL" class="action-btn circle-btn">
+                            <i class="ph ph-globe-hemisphere-west"></i>
+                        </button>
+                        <button id="accountbrief-btn" title="Generate Sales Brief" class="action-btn circle-btn">
+                            <i class="ph ph-buildings"></i>
+                        </button>
+                        <input type="file" id="pdf-upload" accept=".pdf" class="hidden">
+                        
+                        <div class="model-selector-container">
+                            <button id="model-toggle" class="action-btn text-btn">
+                                <span id="current-model-label">Best</span>
+                                <i class="ph ph-caret-down" style="margin-left: 4px;"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="input-actions-right">
+                        <button class="action-btn icon-btn" id="incognito-status-icon">
+                            <i class="ph ph-info"></i>
+                        </button>
+                        <button class="action-btn icon-btn">
+                            <i class="ph ph-microphone"></i>
+                        </button>
+                        <button class="action-btn cyan-circle-btn">
+                            <i class="ph-fill ph-waveform"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Models Modal Overlay -->
+        <div id="models-backdrop" class="modal-backdrop hidden"></div>
+        <div id="models-modal" class="models-modal hidden">
+            <div class="modal-header">
+                <h2>Models</h2>
+                <button id="close-modal-btn" class="close-modal-btn"><i class="ph ph-x"></i></button>
+            </div>
+            <div class="modal-content-scroll">
+                
+                <!-- Best Option -->
+                <div class="model-card active" data-label="Best">
+                    <div class="model-card-info">
+                        <h3>Best</h3>
+                        <p>Ideal for daily searches</p>
+                    </div>
+                    <i class="ph ph-check cyan-check"></i>
+                </div>
+                
+                <!-- Divider -->
+                <div class="modal-divider"></div>
+
+                <!-- List Options -->
+                <button class="model-list-item" data-label="Sonar">
+                    <i class="ph ph-asterisk"></i>
+                    <span>Sonar</span>
+                </button>
+                
+                <button class="model-list-item" data-label="GPT-5.4">
+                    <i class="ph ph-aperture"></i>
+                    <span>GPT-5.4</span>
+                    <span class="model-pill new">New</span>
+                </button>
+                
+                <button class="model-list-item" data-label="Gemini 3.1 Pro">
+                    <i class="ph-fill ph-sparkle"></i>
+                    <span>Gemini 3.1 Pro</span>
+                </button>
+                
+                <button class="model-list-item" data-label="Claude Sonnet 4.6">
+                    <i class="ph ph-asterisk-simple"></i>
+                    <span>Claude Sonnet 4.6</span>
+                </button>
+                
+                <button class="model-list-item" data-label="Claude Opus 4.6">
+                    <i class="ph ph-asterisk-simple"></i>
+                    <span>Claude Opus 4.6</span>
+                    <span class="model-pill max">max</span>
+                </button>
+                
+                <button class="model-list-item" data-label="Nemotron 3 Super">
+                    <i class="ph ph-eye"></i>
+                    <span>Nemotron 3 Super</span>
+                </button>
+                
+            </div>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

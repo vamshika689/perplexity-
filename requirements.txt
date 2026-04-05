@@ -1,0 +1,7 @@
+flask[async]
+flask-cors
+requests
+PyPDF2
+python-dotenv
+crawl4ai
+playwright
